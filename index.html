@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>మన వంట్లమమిడి | Mana Vantlamamidi</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ===== LOADER ===== -->
+  <div class="loader" id="loader">
+    <div class="loader-inner">
+      <div class="loader-logo">🏘️</div>
+      <div class="loader-title">మన వంట్లమమిడి</div>
+      <div class="loader-bar"><div class="loader-fill"></div></div>
+      <div class="loader-sub">Loading our village…</div>
+    </div>
+  </div>
+
+  <!-- ===== CURSOR ===== -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-trail" id="cursorTrail"></div>
+
+  <!-- ===== NAV ===== -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a class="nav-brand" href="#home">
+        <span class="brand-icon">🏘️</span>
+        <span class="brand-text">మన వంట్లమమిడి</span>
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#villages">Villages</a></li>
+        <li><a href="#officers">Officers</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#highlights">Highlights</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="home">
+    <div class="hero-slides" id="heroSlides">
+      <div class="hero-slide active" style="background-image: url('n1.jpeg'); background-position: center 65%;"></div>
+      <div class="hero-slide" style="background-image: url('n2.jpeg'); background-position: center 72%;"></div>
+      <div class="hero-slide" style="background-image: url('n3.jpg'); background-position: center 45%;"></div>
+      <div class="hero-slide" style="background-image: url('n4.jpg'); background-position: center 45%;"></div>
+    </div>
+    <div class="hero-scrim"></div>
+    <canvas class="hero-canvas" id="heroCanvas"></canvas>
+    <div class="hero-bg-shapes">
+      <div class="bg-shape s1"></div>
+      <div class="bg-shape s2"></div>
+      <div class="bg-shape s3"></div>
+    </div>
+    <div class="hero-content">
+      <span class="hero-chip reveal-chip">📍 Paderu Mandal · Alluri Sitharama Raju District</span>
+      <h1 class="hero-h1">
+        <span class="line-telugu" id="typewriterTelugu"></span>
+        <span class="line-cursor" id="typeCursor">|</span>
+        <span class="line-english">Mana Vantlamamidi</span>
+      </h1>
+      <p class="hero-para">A breathtaking tribal village nestled deep in the Eastern Ghats of Andhra Pradesh — where nature, culture and tradition meet.</p>
+      <div class="hero-stats">
+        <div class="stat-box" data-delay="0">
+          <span class="count" data-target="20">0</span>
+          <span class="count-label">Villages</span>
+        </div>
+        <div class="stat-box" data-delay="100">
+          <span class="count" data-target="8">0</span>
+          <span class="count-label">Revenue Villages</span>
+        </div>
+        <div class="stat-box" data-delay="200">
+          <span class="count" data-target="12">0</span>
+          <span class="count-label">Hamlets</span>
+        </div>
+        <div class="stat-box" data-delay="300">
+          <span class="count" data-target="11">0</span>
+          <span class="count-label">Officers</span>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#about">Explore Village</a>
+        <a class="btn-outline" href="#villages">View All Villages</a>
+      </div>
+    </div>
+    <div class="hero-slide-controls" aria-label="Hero background switcher">
+      <button class="slide-nav-btn" id="prevSlide" aria-label="Previous photo">‹</button>
+      <div class="slide-dots" id="slideDots">
+        <button class="slide-dot active" data-slide="0" aria-label="Photo 1"></button>
+        <button class="slide-dot" data-slide="1" aria-label="Photo 2"></button>
+        <button class="slide-dot" data-slide="2" aria-label="Photo 3"></button>
+        <button class="slide-dot" data-slide="3" aria-label="Photo 4"></button>
+      </div>
+      <button class="slide-nav-btn" id="nextSlide" aria-label="Next photo">›</button>
+    </div>
+    <div class="hero-scroll-hint">
+      <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
+      <span>Scroll to explore</span>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section class="section about-section" id="about">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-chip">About Us</span>
+        <h2>మా గ్రామం <span class="highlight-word">గురించి</span></h2>
+        <p>Everything you need to know about our beloved Vanthalamamidi Gram Panchayat</p>
+      </div>
+      <div class="about-grid">
+        <div class="glass-card about-card reveal-card">
+          <div class="card-glow green"></div>
+          <div class="about-icon-wrap green">📍</div>
+          <h3>Location</h3>
+          <p>Nestled in the scenic hills of Paderu, in the Eastern Ghats forest belt of Andhra Pradesh.</p>
+          <ul class="about-facts">
+            <li><b>Mandal:</b> Paderu</li>
+            <li><b>District:</b> Alluri Sitharama Raju</li>
+            <li><b>PIN:</b> 531024</li>
+          </ul>
+        </div>
+        <div class="glass-card about-card reveal-card">
+          <div class="card-glow gold"></div>
+          <div class="about-icon-wrap gold">🏛️</div>
+          <h3>Administration</h3>
+          <p>Governed by an elected Sarpanch & Gram Panchayat body, with a full Grama Sachivalayam team.</p>
+          <ul class="about-facts">
+            <li><b>Sachivalayam Code:</b> 10390568</li>
+            <li><b>Sachivalayam:</b> Vanthalamamidi</li>
+            <li><b>Body:</b> Gram Panchayat</li>
+          </ul>
+        </div>
+        <div class="glass-card about-card reveal-card">
+          <div class="card-glow purple"></div>
+          <div class="about-icon-wrap purple">🌳</div>
+          <h3>Culture & Heritage</h3>
+          <p>Rich tribal traditions, weekly sandies, and known for Araku coffee, custard apples & honey.</p>
+          <ul class="about-facts">
+            <li><b>Tribe:</b> Kondh / Koya</li>
+            <li><b>Language:</b> Telugu + tribal dialects</li>
+            <li><b>Famous for:</b> Coffee, fruits, forest produce</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== VILLAGES ===== -->
+  <section class="section villages-section" id="villages">
+    <div class="vbg3"></div>
+    <div class="container">
+      <div class="section-head">
+        <span class="section-chip">Our Villages</span>
+        <h2>మా <span class="highlight-word">గ్రామాలు</span></h2>
+        <p>All settlements under Vanthalamamidi Gram Panchayat</p>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="filter-tabs">
+        <button class="filter-btn active" data-filter="all">All (20)</button>
+        <button class="filter-btn" data-filter="revenue">Revenue Villages (8)</button>
+        <button class="filter-btn" data-filter="hamlet">Hamlets (12)</button>
+      </div>
+
+      <!-- Search -->
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input class="search-input" id="villageSearch" placeholder="Search a village…" type="text" />
+        <button class="search-clear" id="clearSearch">✕</button>
+      </div>
+
+      <!-- Village Cards -->
+      <div class="village-grid" id="villageGrid">
+        <!-- Revenue Villages -->
+        <div class="v-card revenue reveal-card" data-type="revenue" data-name="vanthalamamidi">
+          <div class="v-badge hq">HQ</div>
+          <div class="v-type-tag revenue">Revenue Village</div>
+          <div class="v-emoji">🏡</div>
+          <div class="v-name">వంట్లమమిడి</div>
+          <div class="v-name-en">Vanthalamamidi</div>
+          <div class="v-code">Census: 584731</div>
+          <div class="v-click-hint">📍 Show on Map &amp; Route →</div>
+        </div>
+        <div class="v-card revenue reveal-card" data-type="revenue" data-name="kummarithumu">
+          <div class="v-type-tag revenue">Revenue Village</div>
+          <div class="v-emoji">🏘️</div>
+          <div class="v-name">కుమ్మరితుము</div>
+          <div class="v-name-en">Kummarithumu</div>
+          <div class="v-code">Census: 584761</div>
+          <div class="v-click-hint">📍 Show on Map &amp; Route →</div>
+        </div>
+        <div class="v-card revenue reveal-card" data-type="revenue" data-name="malakapolam">
+          <div class="v-type-tag revenue">Revenue Village</div>
+          <div class="v-emoji">🏘️</div>
+          <div class="v-name">మలకపొలం</div>
+          <div class="v-name-en">Malakapolam</div>
+          <div class="v-code">Census: 584707</div>
+          <div class="v-click-hint">📍 Show on Map &amp; Route →</div>
+        </div>
+        <div class="v-card revenue reveal-card" data-type="revenue" data-name="chintada">
+          <div class="v-type-tag revenue">Revenue Village</div>
+          <div class="v-emoji">🏡</div>
+          <div class="v-name">చింతడ</div>
+          <div class="v-name-en">Chintada</div>
+          <div class="v-click-hint">📍 Show on Map &amp; Route →</div>
+        </div>
+        <div class="v-card revenue reveal-card" data-type="revenue" data-name="chodepalle">
+          <div class="v-type-tag revenue">Revenue Village</div>
+          <div class="v-emoji">🏡</div>
+          <div class="v-name">చోడేపల్లి</div>
+          <div class="v-name-en">Chodepalle</div>
+          <div class="v-click-hint">📍 Show on Map &amp; Route →</div>
+        </div>
+        <div class="v-card revenue reveal-card" data-type="revenue" data-name="ganjigedda">
+          <div class="v-type-tag revenue">Revenue Village</div>
+          <div class="v-emoji">🏡</div>
+          <div class="v-name">గంజిగెడ్డ</div>
+          <div class="v-name-en">Ganjigedda</div>
+          <div class="v-click-hint">📍 Show on Map &amp; Route →</div>
+        </div>
+        <div class="v-card revenue reveal-card" data-type="revenue" data-name="kandulapalem">
+          <div class="v-type-tag revenue">Revenue Village</div>
+          <div class="v-emoji">🏡</div>
+          <div class="v-name">కందులపాలెం</div>
+          <div class="v-name-en">Kandulapalem</div>
+          <div class="v-click-hint">📍 Show on Map &amp; Route →</div>
+        </div>
+        <div class="v-card revenue reveal-card" data-type="revenue" data-name="vanajaparthi">
+          <div class="v-type-tag revenue">Revenue Village</div>
+          <div class="v-emoji">🏡</div>
+          <div class="v-name">వనజపర్తి</div>
+          <div class="v-name-en">Vanajaparthi</div>
+          <div class="v-click-hint">📍 Show on Map &amp; Route →</div>
+        </div>
+        <!-- Hamlets -->
+        <div class="v-card hamlet reveal-card" data-type="hamlet" data-name="chantada">
+          <div class="v-type-tag hamlet">Hamlet</div>
+          <div class="v-emoji">🛖</div>
+          <div class="v-name">చంతడ</div>
+          <div class="v-name-en">Chantada</div>
+          <div class="v-click-hint">📍 Show on Map &amp; Route →</div>
+        </div>
+        <div class="v-card hamlet reveal-card" data-type="hamlet" data-name="joduru">
+          <div class="v-type-tag hamlet">Hamlet</div>
+          <div class="v-emoji">🛖</div>
+          <div class="v-name">జోడురు</div>
+          <div class="v-name-en">Joduru</div>
+          <div class="v-click-hint">📍 Show on Map &amp; Route →</div>
+        </div>
+        <div class="v-card hamlet reveal-card" data-type="hamlet" data-name="kothapolam">
+          <div class="v-type-tag hamlet">Hamlet</div>
+          <div class="v-emoji">🛖</div>
+          <div class="v-name">కొత్తపొలం</div>
+          <div class="v-name-en">Kothapolam</div>
+          <div class="v-click-hint">📍 Show on Map &amp; Route →</div>
+        </div>
+        <div class="v-card hamlet reveal-card" data-type="hamlet" data-name="mittalapadu">
+          <div class="v-type-tag hamlet">Hamlet</div>
+          <div class="v-emoji">🛖</div>
+          <div class="v-name">మిట్టలపాడు</div>
+          <div class="v-name-en">Mittalapadu</div>
+          <div class="v-click-hint">📍 Show on Map &amp; Route →</div>
+        </div>
+        <div class="v-card hamlet reveal-card" data-type="hamlet" data-name="nandigaruvu">
+          <div class="v-type-tag hamlet">Hamlet</div>
+          <div class="v-emoji">🛖</div>
+          <div class="v-name">నందిగరువు</div>
+          <div class="v-name-en">Nandigaruvu</div>
+          <div class="v-click-hint">📍 Show on Map &amp; Route →</div>
+        </div>
+        <div class="v-card hamlet reveal-card" data-type="hamlet" data-name="obarthi">
+          <div class="v-type-tag hamlet">Hamlet</div>
+          <div class="v-emoji">🛖</div>
+          <div class="v-name">ఒబర్తి</div>
+          <div class="v-name-en">Obarthi</div>
+          <div class="v-click-hint">📍 Show on Map &amp; Route →</div>
+        </div>
+        <div class="v-card hamlet reveal-card" data-type="hamlet" data-name="ontipaka">
+          <div class="v-type-tag hamlet">Hamlet</div>
+          <div class="v-emoji">🛖</div>
+          <div class="v-name">ఒంటిపాక</div>
+          <div class="v-name-en">Ontipaka</div>
+          <div class="v-click-hint">📍 Show on Map &amp; Route →</div>
+        </div>
+        <div class="v-card hamlet reveal-card" data-type="hamlet" data-name="onuru">
+          <div class="v-type-tag hamlet">Hamlet</div>
+          <div class="v-emoji">🛖</div>
+          <div class="v-name">ఒనురు</div>
+          <div class="v-name-en">Onuru</div>
+          <div class="v-click-hint">📍 Show on Map &amp; Route →</div>
+        </div>
+        <div class="v-card hamlet reveal-card" data-type="hamlet" data-name="poolabanda">
+          <div class="v-type-tag hamlet">Hamlet</div>
+          <div class="v-emoji">🛖</div>
+          <div class="v-name">పూలబండ</div>
+          <div class="v-name-en">Poolabanda</div>
+          <div class="v-click-hint">📍 Show on Map &amp; Route →</div>
+        </div>
+        <div class="v-card hamlet reveal-card" data-type="hamlet" data-name="thotagunnalu">
+          <div class="v-type-tag hamlet">Hamlet</div>
+          <div class="v-emoji">🛖</div>
+          <div class="v-name">తోటగున్నాలు</div>
+          <div class="v-name-en">Thotagunnalu</div>
+          <div class="v-click-hint">📍 Show on Map &amp; Route →</div>
+        </div>
+        <div class="v-card hamlet reveal-card" data-type="hamlet" data-name="bandalu">
+          <div class="v-type-tag hamlet">Hamlet</div>
+          <div class="v-emoji">🛖</div>
+          <div class="v-name">బండాలు</div>
+          <div class="v-name-en">Bandalu</div>
+          <div class="v-click-hint">📍 Show on Map &amp; Route →</div>
+        </div>
+        <div class="v-card hamlet reveal-card" data-type="hamlet" data-name="modapalle">
+          <div class="v-type-tag hamlet">Hamlet</div>
+          <div class="v-emoji">🛖</div>
+          <div class="v-name">మోదపల్లి</div>
+          <div class="v-name-en">Modapalle</div>
+          <div class="v-click-hint">📍 Show on Map &amp; Route →</div>
+        </div>
+      </div>
+      <div class="no-results" id="noResults" style="display:none;">No villages found 🔍</div>
+
+      <!-- ===== INTERACTIVE VILLAGE MAP, ROUTE & LIVE WEATHER STUDIO ===== -->
+      <div class="village-map-studio reveal-card" id="villageMapStudio">
+        <div class="map-studio-top">
+          <div class="dest-summary">
+            <span class="dest-pin-pulse">📍</span>
+            <div>
+              <div class="dest-label-row">
+                <span class="dest-kicker">Destination Selected</span>
+                <span class="dest-coord-tag" id="destCoordTag">17.9742° N, 82.7339° E</span>
+              </div>
+              <h3 class="dest-title" id="destTitle">వంట్లమమిడి · Vanthalamamidi</h3>
+            </div>
+            <button class="studio-info-btn" id="btnVillageDetails" type="button" title="View Census &amp; Village Details">ℹ️ Details</button>
+          </div>
+
+          <div class="studio-controls">
+            <select class="village-select" id="mapVillageSelect" aria-label="Select destination village"></select>
+            <button class="ctrl-btn primary" id="btnUseGPS" type="button">🧭 My Location</button>
+            <button class="ctrl-btn" id="btnPickStart" type="button" title="Click anywhere on map to set start point">📌 Pick Start</button>
+            <div class="mode-switch" role="group" aria-label="Travel mode">
+              <button class="mode-btn active" data-mode="driving" type="button">🚗 Drive</button>
+              <button class="mode-btn" data-mode="walking" type="button">🚶 Walk</button>
+            </div>
+            <a class="ctrl-btn gmaps-link" id="btnGoogleMaps" href="https://www.google.com/maps/dir/?api=1&destination=17.97423,82.73386" target="_blank" rel="noopener noreferrer">🗺️ Google Maps ↗</a>
+            <a class="ctrl-btn street-link" id="btnStreetView" href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=17.97423,82.73386" target="_blank" rel="noopener noreferrer">👁️ Street View</a>
+          </div>
+        </div>
+
+        <!-- Google Maps Layer & Radar Toolbar -->
+        <div class="map-layer-bar">
+          <div class="layer-group">
+            <span class="layer-bar-label">Map View:</span>
+            <button class="layer-btn active" data-layer="street" type="button">🗺️ Street</button>
+            <button class="layer-btn" data-layer="satellite" type="button">🛰️ Satellite</button>
+            <button class="layer-btn" data-layer="terrain" type="button">⛰️ Terrain</button>
+            <button class="layer-btn toggle-layer" id="btnTrafficLayer" type="button">🚦 Live Traffic</button>
+            <button class="layer-btn toggle-layer" id="btnRadarLayer" type="button">🌧️ Rain Radar</button>
+            <button class="layer-btn toggle-layer" id="btnWindyToggle" type="button">💨 Live Wind Map</button>
+          </div>
+          <div class="route-pill" id="routeBanner">
+            <span id="routeOriginText">Start: Paderu Mandal HQ</span>
+            <span class="route-arrow">→</span>
+            <strong id="routeMetricsText">Calculating route…</strong>
+          </div>
+        </div>
+
+        <!-- Split Map + Live Weather / Wind / AQI Dashboard -->
+        <div class="map-studio-body">
+          <div class="map-frame-wrap">
+            <div id="villageMap"></div>
+            <div class="windy-wrap" id="windyEmbedWrap" style="display:none;">
+              <iframe id="windyIframe" title="Live Wind &amp; Weather Map" loading="lazy" frameborder="0"></iframe>
+            </div>
+            <div class="map-legend">
+              <span><i class="dot-you"></i> Start / You</span>
+              <span><i class="dot-dest"></i> Destination</span>
+              <span><i class="dot-rev"></i> Revenue (8)</span>
+              <span><i class="dot-ham"></i> Hamlet (12)</span>
+            </div>
+            <div class="pick-hint" id="pickHint" style="display:none;">👆 Click anywhere on the map to set your starting location</div>
+          </div>
+
+          <aside class="weather-hud" id="weatherPanel">
+            <div class="wh-header">
+              <div>
+                <span class="wh-kicker">🌦️ Live Village Weather &amp; Air</span>
+                <h4 id="whVillageName">Vanthalamamidi</h4>
+              </div>
+              <button class="wh-refresh" id="btnRefreshWeather" type="button" title="Refresh live weather">🔄</button>
+            </div>
+
+            <!-- Main Temp & Condition -->
+            <div class="wh-main-card">
+              <div class="wh-temp-block">
+                <span class="wh-emoji" id="whIcon">⛅</span>
+                <div>
+                  <div class="wh-temp"><span id="whTemp">--</span>°C</div>
+                  <div class="wh-cond" id="whCond">Loading live weather…</div>
+                </div>
+              </div>
+              <div class="wh-sub-meta">
+                <span>Feels <b id="whFeels">--°C</b></span>
+                <span>Elev <b id="whElev">-- m</b></span>
+                <span>🌅 <b id="whSun">--:--</b></span>
+              </div>
+            </div>
+
+            <!-- Wind Speed, Direction & Quality -->
+            <div class="wh-card wind-card">
+              <div class="wh-card-title">💨 Wind Speed &amp; Quality <span class="wh-badge" id="windQualityBadge">--</span></div>
+              <div class="wind-row">
+                <div class="wind-compass" title="Wind blowing direction">
+                  <span class="wc-n">N</span><span class="wc-e">E</span><span class="wc-s">S</span><span class="wc-w">W</span>
+                  <div class="wind-arrow" id="windArrow">➤</div>
+                </div>
+                <div class="wind-stats">
+                  <div><span>Speed</span><b id="whWindSpeed">-- km/h</b></div>
+                  <div><span>Gusts</span><b id="whWindGusts">-- km/h</b></div>
+                  <div><span>Direction</span><b id="whWindDir">--</b></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Air Quality (AQI) -->
+            <div class="wh-card aqi-card">
+              <div class="wh-card-title">🌿 Air Quality (AQI) <span class="wh-badge" id="aqiBadge">--</span></div>
+              <div class="aqi-grid">
+                <div><span>US AQI</span><b id="whUsAqi">--</b></div>
+                <div><span>PM2.5</span><b id="whPm25">--</b></div>
+                <div><span>PM10</span><b id="whPm10">--</b></div>
+                <div><span>Ozone O₃</span><b id="whO3">--</b></div>
+              </div>
+            </div>
+
+            <!-- Atmosphere Details -->
+            <div class="wh-metrics-grid">
+              <div class="wh-metric"><span>💧 Humidity</span><b id="whHumidity">--%</b></div>
+              <div class="wh-metric"><span>🌧️ Precip</span><b id="whRain">-- mm</b></div>
+              <div class="wh-metric"><span>☁️ Clouds</span><b id="whClouds">--%</b></div>
+              <div class="wh-metric"><span>👁️ Visibility</span><b id="whVis">-- km</b></div>
+              <div class="wh-metric"><span>☀️ UV Index</span><b id="whUv">--</b></div>
+              <div class="wh-metric"><span>🌡️ Pressure</span><b id="whPressure">-- hPa</b></div>
+            </div>
+
+            <!-- Hourly Strip -->
+            <div class="wh-hourly-wrap">
+              <div class="wh-card-title">⏰ Next Hours Forecast</div>
+              <div class="wh-hourly" id="whHourly"></div>
+            </div>
+
+            <div class="wh-footer">
+              <span id="whUpdated">Connecting to Open-Meteo live satellites…</span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== OFFICERS ===== -->
+  <section class="section officers-section" id="officers">
+    <div class="container">
+      <div class="section-head light">
+        <span class="section-chip inverted">Officers</span>
+        <h2>పంచాయతీ <span class="highlight-word-light">అధికారులు</span></h2>
+        <p>Elected representatives & Grama Sachivalayam functionaries</p>
+      </div>
+
+      <!-- Officer category tabs -->
+      <div class="officer-tabs">
+        <button class="o-tab active" data-category="elected">🗳️ Elected</button>
+        <button class="o-tab" data-category="secretariat">🏛️ Secretariat (11)</button>
+        <button class="o-tab" data-category="field">👷 Field Staff</button>
+      </div>
+
+      <div class="officer-panels">
+        <!-- Elected -->
+        <div class="officer-panel active" id="panel-elected">
+          <div class="officer-grid">
+            <div class="o-card flip-card reveal-card" onclick="openOfficerModal('Sarpanch','సర్పంచ్','🧑‍💼','Elected Head of the Gram Panchayat','• Presides over Gram Sabha meetings\n• Signs all Panchayat resolutions\n• Oversees village development works\n• Represents the GP at Mandal level\n• Convenes quarterly Gram Sabhas')">
+              <div class="flip-front"><div class="o-emoji">🧑‍💼</div><h4>Sarpanch</h4><p class="o-tel">సర్పంచ్</p><p class="o-role">Head of Gram Panchayat</p><span class="flip-hint">Tap to know more ↩</span></div>
+              <div class="flip-back"><h4>Sarpanch</h4><p>Elected head. Presides over Gram Sabha and all Panchayat decisions. Represents the village at Mandal level.</p></div>
+            </div>
+            <div class="o-card flip-card reveal-card" onclick="openOfficerModal('Upa-Sarpanch','ఉప సర్పంచ్','🧑‍💼','Deputy Head of the Gram Panchayat','• Assists the Sarpanch in duties\n• Presides in absence of Sarpanch\n• Elected from among Ward Members\n• Coordinates ward-level issues')">
+              <div class="flip-front"><div class="o-emoji">🧑‍💼</div><h4>Upa-Sarpanch</h4><p class="o-tel">ఉప సర్పంచ్</p><p class="o-role">Deputy Head</p><span class="flip-hint">Tap to know more ↩</span></div>
+              <div class="flip-back"><h4>Upa-Sarpanch</h4><p>Deputy to the Sarpanch, elected from Ward Members. Presides over meetings in the Sarpanch's absence.</p></div>
+            </div>
+            <div class="o-card flip-card reveal-card" onclick="openOfficerModal('Ward Members','వార్డు సభ్యులు','👥','Elected Ward Representatives','• Represent individual wards/habitations\n• Voice grievances of ward citizens\n• Vote on GP resolutions\n• Oversee ward-level development works\n• Participate in Gram Sabha')">
+              <div class="flip-front"><div class="o-emoji">👥</div><h4>Ward Members</h4><p class="o-tel">వార్డు సభ్యులు</p><p class="o-role">Ward Representatives</p><span class="flip-hint">Tap to know more ↩</span></div>
+              <div class="flip-back"><h4>Ward Members</h4><p>Elected representatives for each ward. Participate in GP meetings and voice concerns of their ward citizens.</p></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Secretariat -->
+        <div class="officer-panel" id="panel-secretariat">
+          <div class="officer-grid">
+            <div class="o-card num-card reveal-card" data-num="1" onclick="openOfficerModal('Panchayat Secretary','పంచాయతీ కార్యదర్శి','📋','Chief Administrative Officer','• Manages Panchayat funds & accounts\n• Maintains birth/death records\n• Convenes Gram Sabha meetings\n• Handles property tax collection\n• Implements government schemes\n• Files all mandatory Panchayat reports')">
+              <div class="num-badge">1</div><div class="o-emoji">📋</div><h4>Panchayat Secretary</h4><p class="o-tel">పంచాయతీ కార్యదర్శి</p><p class="o-role">Chief Admin Officer — manages funds, taxes & records</p>
+            </div>
+            <div class="o-card num-card reveal-card" data-num="2" onclick="openOfficerModal('Village Revenue Officer (VRO)','గ్రామ రెవెన్యూ అధికారి · Putu Satyanarayana','🗺️','ID: 10390568VRO · Phone: ******9761','• Posted Officer: Putu Satyanarayana\n• Maintains land records (Pahani / Adangal)\n• Issues caste, income & residence certificates\n• Processes land mutation (1-B) & passbook corrections\n• Conducts field verification for revenue services')">
+              <div class="num-badge">2</div><div class="o-emoji">🗺️</div><h4>Village Revenue Officer</h4><p class="o-tel">Putu Satyanarayana · ******9761</p><p class="o-role">VRO (10390568VRO) — land records, revenue &amp; certificates</p>
+            </div>
+            <div class="o-card num-card reveal-card" data-num="3" onclick="openOfficerModal('Welfare & Education Assistant','సంక్షేమ & విద్య సహాయకుడు · Kimudu Poojitha','🎓','ID: 10390568WEA · Phone: ******0478','• Posted Officer: Kimudu Poojitha\n• Processes NTR Bharosa pensions & welfare applications\n• Handles rice / ration card services\n• Manages scholarships & student welfare schemes\n• Assists eligible families with doorstep welfare delivery')">
+              <div class="num-badge">3</div><div class="o-emoji">🎓</div><h4>Welfare &amp; Education Asst.</h4><p class="o-tel">Kimudu Poojitha · ******0478</p><p class="o-role">WEA (10390568WEA) — pensions, ration cards &amp; welfare</p>
+            </div>
+            <div class="o-card num-card reveal-card" data-num="4" onclick="openOfficerModal('Digital Assistant (PDA)','డిజిటల్ అసిస్టెంట్ · Bonangi Madhavilatha','💻','ID: 10390568PDA · Phone: ******1898','• Posted Officer: Bonangi Madhavilatha\n• Panchayat Secretary Grade-IV / Digital Assistant\n• Handles online citizen applications & e-certificates\n• Operates Sachivalayam IT & Meeseva online portals\n• Maintains digital village records & receipts')">
+              <div class="num-badge">4</div><div class="o-emoji">💻</div><h4>Digital Assistant (PDA)</h4><p class="o-tel">Bonangi Madhavilatha · ******1898</p><p class="o-role">PDA (10390568PDA) — online services, e-certificates &amp; portals</p>
+            </div>
+            <div class="o-card num-card reveal-card" data-num="5" onclick="openOfficerModal('Village Surveyor','గ్రామ సర్వేయర్','📐','Land Survey & Measurement','• Conducts land measurement surveys\n• Maintains FMB (Field Measurement Book)\n• Resolves land boundary disputes\n• Assists with land resurvey schemes\n• Issues survey-based land records')">
+              <div class="num-badge">5</div><div class="o-emoji">📐</div><h4>Village Surveyor</h4><p class="o-tel">గ్రామ సర్వేయర్</p><p class="o-role">Land surveys, FMB & boundary records</p>
+            </div>
+            <div class="o-card num-card reveal-card" data-num="6" onclick="openOfficerModal('Agriculture Assistant','వ్యవసాయ సహాయకుడు','🌾','Farming & Agriculture','• Provides crop advisory services\n• Distributes seeds & fertilizers\n• Conducts soil health testing\n• Implements YSR Rythu Bharosa\n• Registers farmers on e-Crop portal\n• Facilitates crop insurance')">
+              <div class="num-badge">6</div><div class="o-emoji">🌾</div><h4>Agriculture Assistant</h4><p class="o-tel">వ్యవసాయ సహాయకుడు</p><p class="o-role">Crop advisory, seeds & farming schemes</p>
+            </div>
+            <div class="o-card num-card reveal-card" data-num="7" onclick="openOfficerModal('Animal Husbandry Assistant','పశు సంవర్ధక సహాయకుడు','🐄','Livestock & Veterinary','• Provides veterinary field services\n• Conducts livestock vaccination drives\n• Supports dairy & poultry schemes\n• Provides sheep/goat distribution info\n• Assists with animal health camps')">
+              <div class="num-badge">7</div><div class="o-emoji">🐄</div><h4>Animal Husbandry Asst.</h4><p class="o-tel">పశు సంవర్ధక సహాయకుడు</p><p class="o-role">Veterinary support, livestock & dairy</p>
+            </div>
+            <div class="o-card num-card reveal-card" data-num="8" onclick="openOfficerModal('Engineering Assistant','ఇంజినీరింగ్ సహాయకుడు','🏗️','Rural Infrastructure','• Supervises MGNREGA works\n• Monitors rural road construction\n• Handles drinking water supply works\n• Oversees drainage & sanitation\n• Processes PMAY / YSR Housing applications')">
+              <div class="num-badge">8</div><div class="o-emoji">🏗️</div><h4>Engineering Assistant</h4><p class="o-tel">ఇంజినీరింగ్ సహాయకుడు</p><p class="o-role">Roads, water, housing & infrastructure</p>
+            </div>
+            <div class="o-card num-card reveal-card" data-num="9" onclick="openOfficerModal('Energy Assistant','విద్యుత్ సహాయకుడు','⚡','Electricity & Power','• Handles new electricity connections\n• Manages line & transformer faults\n• Processes power-related grievances\n• Implements free electricity schemes\n• Maintains energy usage records')">
+              <div class="num-badge">9</div><div class="o-emoji">⚡</div><h4>Energy Assistant</h4><p class="o-tel">విద్యుత్ సహాయకుడు</p><p class="o-role">Electricity connections & power complaints</p>
+            </div>
+            <div class="o-card num-card reveal-card" data-num="10" onclick="openOfficerModal('ANM / Health Secretary','ఆరోగ్య కార్యదర్శి','🏥','Public Health & Nutrition','• Provides maternal & child health care\n• Conducts immunization/vaccination drives\n• Organizes village health & nutrition camps\n• Manages YSR Aarogyasri enrollments\n• Tracks pregnant women & newborns')">
+              <div class="num-badge">10</div><div class="o-emoji">🏥</div><h4>ANM / Health Secretary</h4><p class="o-tel">ఆరోగ్య కార్యదర్శి</p><p class="o-role">Maternal health, vaccinations & health camps</p>
+            </div>
+            <div class="o-card num-card reveal-card" data-num="11" onclick="openOfficerModal('Mahila Police','మహిళా పోలీసు','👮‍♀️','Women & Child Safety','• Assists with women safety grievances\n• Coordinates with local police station\n• Handles child protection issues\n• Conducts women awareness programs\n• Operates 181 Abhaya helpline locally')">
+              <div class="num-badge">11</div><div class="o-emoji">👮‍♀️</div><h4>Mahila Police</h4><p class="o-tel">మహిళా పోలీసు</p><p class="o-role">Women & child safety, grievance support</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Field Staff -->
+        <div class="officer-panel" id="panel-field">
+          <div class="officer-grid">
+            <div class="o-card reveal-card"><div class="o-emoji">🛠️</div><h4>MGNREGA Field Asst.</h4><p class="o-role">Job cards, muster rolls & rural employment works</p></div>
+            <div class="o-card reveal-card"><div class="o-emoji">🧹</div><h4>Sanitation Workers</h4><p class="o-role">Garbage collection, drain cleaning & Green Ambassador</p></div>
+            <div class="o-card reveal-card"><div class="o-emoji">💧</div><h4>Water Pump Operator</h4><p class="o-role">Drinking water supply & pump maintenance</p></div>
+            <div class="o-card reveal-card"><div class="o-emoji">👩‍⚕️</div><h4>ASHA Workers</h4><p class="o-role">Community health, pregnant women tracking & nutrition</p></div>
+            <div class="o-card reveal-card"><div class="o-emoji">👶</div><h4>Anganwadi Workers</h4><p class="o-role">Pre-school education, infant nutrition & child care</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SERVICES ===== -->
+  <section class="section services-section" id="services">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-chip">Services</span>
+        <h2>గ్రామ <span class="highlight-word">సేవలు</span></h2>
+        <p>All government services available at the Sachivalayam</p>
+      </div>
+      <div class="services-grid">
+        <div class="svc-card reveal-card">
+          <div class="svc-icon" style="--c:#1a6b3c">📜</div>
+          <h4>Certificates</h4>
+          <ul><li>Caste Certificate</li><li>Income Certificate</li><li>Residence Certificate</li><li>Birth &amp; Death Certificate</li></ul>
+          <div class="svc-officer"><span>👮 Contact Officer:</span><b>Bonangi Madhavilatha (Digital Asst.)</b><small>ID: 10390568PDA · ******1898</small></div>
+        </div>
+        <div class="svc-card reveal-card">
+          <div class="svc-icon" style="--c:#d4a843">🏠</div>
+          <h4>Land Services</h4>
+          <ul><li>Land Mutation (1-B)</li><li>Passbook Corrections</li><li>Survey &amp; Boundaries</li><li>FMB Copy</li></ul>
+          <div class="svc-officer"><span>👮 Contact Officer:</span><b>Putu Satyanarayana (VRO) &amp; Surveyor</b><small>ID: 10390568VRO · ******9761</small></div>
+        </div>
+        <div class="svc-card reveal-card">
+          <div class="svc-icon" style="--c:#7c3aed">💰</div>
+          <h4>Welfare Schemes</h4>
+          <ul><li>Old Age &amp; Widow Pensions</li><li>Scholarships &amp; Education Aid</li><li>Tribal &amp; Student Welfare</li><li>Scheme Eligibility Check</li></ul>
+          <div class="svc-officer"><span>👮 Contact Officer:</span><b>Kimudu Poojitha (Welfare &amp; Edu. Asst.)</b><small>ID: 10390568WEA · ******0478</small></div>
+        </div>
+        <div class="svc-card reveal-card">
+          <div class="svc-icon" style="--c:#e85d3a">🍚</div>
+          <h4>Ration &amp; Food</h4>
+          <ul><li>New Rice / Ration Card</li><li>Member Addition / Splitting</li><li>e-KYC &amp; Card Corrections</li><li>Civil Supplies Support</li></ul>
+          <div class="svc-officer"><span>👮 Contact Officer:</span><b>Kimudu Poojitha (WEA) &amp; Bonangi Madhavilatha (PDA)</b><small>Sachivalayam Code: 10390568</small></div>
+        </div>
+        <div class="svc-card reveal-card">
+          <div class="svc-icon" style="--c:#059669">🏥</div>
+          <h4>Health Services</h4>
+          <ul><li>Vaccinations &amp; Immunization</li><li>Maternal &amp; Child Health</li><li>Village Health Camps</li><li>Aarogyasri Health Card</li></ul>
+          <div class="svc-officer"><span>👮 Contact Officer:</span><b>ANM / Health Secretary &amp; ASHA Workers</b><small>Primary Health Sub-Center / Sachivalayam</small></div>
+        </div>
+        <div class="svc-card reveal-card">
+          <div class="svc-icon" style="--c:#d97706">🌾</div>
+          <h4>Agriculture &amp; Livestock</h4>
+          <ul><li>Crop Insurance &amp; e-Crop</li><li>Soil Testing &amp; Seeds</li><li>Farmer Financial Aid</li><li>Livestock Vaccination &amp; Dairy</li></ul>
+          <div class="svc-officer"><span>👮 Contact Officer:</span><b>Village Agriculture &amp; Animal Husbandry Asst.</b><small>Rythu Bharosa Kendra / Sachivalayam</small></div>
+        </div>
+      </div>
+
+      <!-- ===== SACHIVALAYAM (10390568) CITIZEN HELPDESK & OFFICERS DIRECTORY ===== -->
+      <div class="sachivalayam-directory reveal-card" id="sachivalayamDirectory">
+        <div class="sachi-banner">
+          <div class="sachi-banner-info">
+            <span class="sachi-kicker">🏛️ Citizen Helpdesk · Official Secretariat Directory</span>
+            <h3>VANTHALAMAMIDI Sachivalayam <span class="sachi-code-pill">Code: 10390568</span></h3>
+            <p>Paderu Mandal (Rural) · Alluri Sitharama Raju District <em>(formerly Visakhapatnam)</em> · Covered Panchayats: <strong>Vanthalamamidi, Modapalle</strong></p>
+          </div>
+          <div class="sachi-banner-actions">
+            <a class="sachi-link-btn primary" href="https://share.google/WNS9Hu0Hdyfz0zKgZ" target="_blank" rel="noopener noreferrer">🔗 Sachivalayam Directory (10390568) ↗</a>
+            <a class="sachi-link-btn" href="https://sgsw.ap.gov.in/" target="_blank" rel="noopener noreferrer">🌐 AP Sachivalayam (SGSW)</a>
+          </div>
+        </div>
+
+        <div class="sachi-controls">
+          <div class="sachi-tabs" role="tablist">
+            <button class="sachi-tab active" data-sachi-tab="officers" type="button">👮 Posted Officers (11 Roles)</button>
+            <button class="sachi-tab" data-sachi-tab="volunteers" type="button">🏘️ Cluster Volunteers (19)</button>
+            <button class="sachi-tab" data-sachi-tab="guide" type="button">📋 Who to Meet &amp; Documents</button>
+          </div>
+          <div class="sachi-search-wrap">
+            <span>🔍</span>
+            <input type="text" id="sachiSearch" placeholder="Search officer, volunteer, cluster, or service…" />
+          </div>
+        </div>
+
+        <div class="sachi-panel active" id="sachi-pane-officers">
+          <div class="sachi-grid" id="sachiOfficersGrid"></div>
+          <p class="sachi-note">ℹ️ Verified officer names, user IDs, and masked mobile digits (`******XXXX`) are from the public <b>Vanthalamamidi (10390568)</b> Sachivalayam directory; unmasked numbers and live transfer updates can be checked at the Sachivalayam desk or <a href="https://sgsw.ap.gov.in/" target="_blank" rel="noopener noreferrer">sgsw.ap.gov.in</a>.</p>
+        </div>
+
+        <div class="sachi-panel" id="sachi-pane-volunteers">
+          <div class="sachi-volunteers-grid" id="sachiVolunteersGrid"></div>
+          <p class="sachi-note">ℹ️ Cluster-wise village volunteers listed under Secretariat Code <b>10390568</b> (Clusters 3–21).</p>
+        </div>
+
+        <div class="sachi-panel" id="sachi-pane-guide">
+          <div class="sachi-guide-grid" id="sachiGuideGrid"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HIGHLIGHTS ===== -->
+  <section class="section highlights-section" id="highlights">
+    <div class="hl-bg-slideshow" id="hlBgSlideshow" aria-hidden="true"></div>
+    <div class="container">
+      <div class="section-head light">
+        <span class="section-chip inverted">Highlights</span>
+        <h2>మా గ్రామ <span class="highlight-word-light">విశేషాలు</span></h2>
+        <p>What makes Vanthalamamidi special</p>
+      </div>
+      <div class="highlights-grid">
+        <!-- Featured Wide Sunrise Card -->
+        <div class="h-card has-photo featured-wide reveal-card" style="--gc:linear-gradient(135deg,#0a3d1f,#1a6b3c)" onclick="openPhotoModal('hl-sunrise.jpg','Eastern Ghats Beauty','తూర్పు కనుమల అందం','Misty morning clouds and golden sunrise over the scenic Paderu & Eastern Ghats mountain range surrounding Vanthalamamidi.')">
+          <div class="h-photo">
+            <img src="hl-sunrise.jpg" alt="Eastern Ghats sunrise above clouds" loading="lazy" />
+            <span class="h-photo-badge">🏔️</span>
+            <span class="h-zoom-chip">View photo 🔍</span>
+          </div>
+          <div class="h-body">
+            <span class="h-tel">తూర్పు కనుమల అందం</span>
+            <h4>Eastern Ghats Beauty</h4>
+            <p>Nestled in scenic hills above misty clouds, surrounded by lush forests, coffee &amp; pepper plantations of Paderu.</p>
+          </div>
+        </div>
+
+        <!-- 9 Photo Cards -->
+        <div class="h-card has-photo reveal-card" style="--gc:linear-gradient(135deg,#14532d,#15803d)" onclick="openPhotoModal('hl-custard.jpg','Famous Custard Apples','సీతాఫలాలు','Sweet, naturally grown custard apples harvested fresh from Vanthalamamidi hills — one of the village’s signature seasonal fruits.')">
+          <div class="h-photo">
+            <img src="hl-custard.jpg" alt="Fresh green custard apples" loading="lazy" />
+            <span class="h-photo-badge">🍈</span>
+            <span class="h-zoom-chip">View photo 🔍</span>
+          </div>
+          <div class="h-body">
+            <span class="h-tel">సీతాఫలాలు · Famous Produce</span>
+            <h4>Famous Custard Apples</h4>
+            <p>Naturally ripened custard apples harvested fresh across Vanthalamamidi hills every season.</p>
+          </div>
+        </div>
+
+        <div class="h-card has-photo reveal-card" style="--gc:linear-gradient(135deg,#15803d,#16a34a)" onclick="openPhotoModal('hl-custard-tree.jpg','Tree-Ripened Custard Apple','చెట్టుపై సీతాఫలం','Hand-picked organic custard apples growing naturally amidst rocky hill orchards without any chemical sprays.')">
+          <div class="h-photo">
+            <img src="hl-custard-tree.jpg" alt="Custard apple fruit hanging on tree branch" loading="lazy" />
+            <span class="h-photo-badge">🌱</span>
+            <span class="h-zoom-chip">View photo 🔍</span>
+          </div>
+          <div class="h-body">
+            <span class="h-tel">చెట్టుపై సీతాఫలం</span>
+            <h4>Tree-Ripened Orchards</h4>
+            <p>Fresh custard apples ripening right on mountain branches in clean Eastern Ghats air.</p>
+          </div>
+        </div>
+
+        <div class="h-card has-photo reveal-card" style="--gc:linear-gradient(135deg,#166534,#22c55e)" onclick="openPhotoModal('hl-guava.jpg','Fresh Village Guavas','జామ కాయలు','Crisp, pesticide-free guavas growing on village orchard and backyard trees across the Panchayat.')">
+          <div class="h-photo">
+            <img src="hl-guava.jpg" alt="Fresh guavas on tree branch" loading="lazy" />
+            <span class="h-photo-badge">🍐</span>
+            <span class="h-zoom-chip">View photo 🔍</span>
+          </div>
+          <div class="h-body">
+            <span class="h-tel">జామ కాయలు</span>
+            <h4>Fresh Village Guavas</h4>
+            <p>Crisp, naturally grown guavas thriving in clean mountain air across backyard orchards.</p>
+          </div>
+        </div>
+
+        <div class="h-card has-photo reveal-card" style="--gc:linear-gradient(135deg,#9a3412,#b45309)" onclick="openPhotoModal('hl-tamarind.jpg','Forest Tamarind Harvest','చింతపండు బుట్టలు','Golden forest tamarind packed neatly in traditional woven bamboo baskets — a prized seasonal harvest across Paderu.')">
+          <div class="h-photo">
+            <img src="hl-tamarind.jpg" alt="Woven bamboo baskets filled with tamarind" loading="lazy" />
+            <span class="h-photo-badge">🧺</span>
+            <span class="h-zoom-chip">View photo 🔍</span>
+          </div>
+          <div class="h-body">
+            <span class="h-tel">చింతపండు బుట్టలు</span>
+            <h4>Forest Tamarind Harvest</h4>
+            <p>Golden Agency tamarind neatly coiled in traditional bamboo baskets for local &amp; regional trade.</p>
+          </div>
+        </div>
+
+        <div class="h-card has-photo reveal-card" style="--gc:linear-gradient(135deg,#991b1b,#dc2626)" onclick="openPhotoModal('hl-jafra.jpg','Jafra / Annatto Pods','జఫ్రా / సింధూరం','Bright crimson Jafra (Annatto / Bixa orellana) pods cultivated in the tribal belt for natural food coloring and forest trade.')">
+          <div class="h-photo">
+            <img src="hl-jafra.jpg" alt="Red Jafra annatto seed pods" loading="lazy" />
+            <span class="h-photo-badge">🌿</span>
+            <span class="h-zoom-chip">View photo 🔍</span>
+          </div>
+          <div class="h-body">
+            <span class="h-tel">జఫ్రా / సింధూరం</span>
+            <h4>Jafra (Annatto) Pods</h4>
+            <p>Vibrant crimson forest pods cultivated in Paderu’s tribal belt for natural dye and spice value.</p>
+          </div>
+        </div>
+
+        <div class="h-card has-photo reveal-card" style="--gc:linear-gradient(135deg,#064e3b,#059669)" onclick="openPhotoModal('hl-jeedi.jpg','Forest Nalla Jeedi','అడవి నల్ల జీడి','Native Eastern Ghats marking-nut trees (Semecarpus anacardium) growing wild amidst dense mountain greenery.')">
+          <div class="h-photo">
+            <img src="hl-jeedi.jpg" alt="Native forest nut clusters on tree" loading="lazy" />
+            <span class="h-photo-badge">🌳</span>
+            <span class="h-zoom-chip">View photo 🔍</span>
+          </div>
+          <div class="h-body">
+            <span class="h-tel">అడవి నల్ల జీడి</span>
+            <h4>Forest Nalla Jeedi</h4>
+            <p>Native medicinal forest nut trees thriving across the untouched woodlands of the Eastern Ghats.</p>
+          </div>
+        </div>
+
+        <div class="h-card has-photo reveal-card" style="--gc:linear-gradient(135deg,#78350f,#b45309)" onclick="openPhotoModal('hl-ragi.jpg','Ragi (Finger Millet) Fields','రాగి పంటలు','Nutritious Ragi (finger millet) fields swaying below the Eastern Ghats hills — a staple food grain of the region.')">
+          <div class="h-photo">
+            <img src="hl-ragi.jpg" alt="Finger millet Ragi field with hill backdrop" loading="lazy" />
+            <span class="h-photo-badge">🌾</span>
+            <span class="h-zoom-chip">View photo 🔍</span>
+          </div>
+          <div class="h-body">
+            <span class="h-tel">రాగి పంటలు</span>
+            <h4>Ragi (Finger Millet) Fields</h4>
+            <p>Iron-rich finger millet crops thriving on mountain terraces with scenic hill views behind.</p>
+          </div>
+        </div>
+
+        <div class="h-card has-photo reveal-card" style="--gc:linear-gradient(135deg,#854d0e,#ca8a04)" onclick="openPhotoModal('hl-millet.jpg','Traditional Hill Millets','చిరుధాన్యాలు & జొన్నలు','Nutritious traditional millets and sorghum cultivated sustainably on rain-fed hill slopes without chemicals.')">
+          <div class="h-photo">
+            <img src="hl-millet.jpg" alt="Hill millet grain panicle" loading="lazy" />
+            <span class="h-photo-badge">🌱</span>
+            <span class="h-zoom-chip">View photo 🔍</span>
+          </div>
+          <div class="h-body">
+            <span class="h-tel">చిరుధాన్యాలు &amp; జొన్నలు</span>
+            <h4>Traditional Hill Millets</h4>
+            <p>Healthy, rain-fed hill millets and grains grown sustainably on mountain terrace farms.</p>
+          </div>
+        </div>
+
+        <div class="h-card has-photo reveal-card" style="--gc:linear-gradient(135deg,#3f6212,#65a30d)" onclick="openPhotoModal('hl-gourd.jpg','Organic Home Gardens','గ్రామీణ కూరగాయలు','Fresh gourds and seasonal vegetables cultivated naturally around village homes and farms.')">
+          <div class="h-photo">
+            <img src="hl-gourd.jpg" alt="Fresh gourd growing in village garden" loading="lazy" />
+            <span class="h-photo-badge">🎃</span>
+            <span class="h-zoom-chip">View photo 🔍</span>
+          </div>
+          <div class="h-body">
+            <span class="h-tel">గ్రామీణ కూరగాయలు</span>
+            <h4>Organic Home Gardens</h4>
+            <p>Fresh bottle gourds, pumpkins &amp; seasonal produce grown naturally in fertile village soil.</p>
+          </div>
+        </div>
+
+        <div class="h-card has-photo reveal-card" style="--gc:linear-gradient(135deg,#334155,#475569)" onclick="openPhotoModal('hl-hilltop.jpg','Rocky Hilltop Trails','కొండ శిఖర మార్గం','Scenic rocky trails climbing the peaks surrounding Vanthalamamidi — offering panoramic views over Paderu valleys.')">
+          <div class="h-photo">
+            <img src="hl-hilltop.jpg" alt="Hiking trail up rocky mountain peak" loading="lazy" />
+            <span class="h-photo-badge">🥾</span>
+            <span class="h-zoom-chip">View photo 🔍</span>
+          </div>
+          <div class="h-body">
+            <span class="h-tel">కొండ శిఖర మార్గం</span>
+            <h4>Rocky Hilltop Trails</h4>
+            <p>Natural boulder trails leading up to breathtaking hill viewpoints around our Panchayat.</p>
+          </div>
+        </div>
+
+        <div class="h-card has-photo reveal-card" style="--gc:linear-gradient(135deg,#701a75,#c026d3)" onclick="openPhotoModal('hl-gunugu.jpg','Gunugu Puvvu Flora','గునుగు పువ్వు','Iconic pink-and-white Celosia argentea wildflowers that bloom across village fields and hold special value in traditional festivals.')">
+          <div class="h-photo">
+            <img src="hl-gunugu.jpg" alt="Pink and white Gunugu wildflower" loading="lazy" />
+            <span class="h-photo-badge">🌸</span>
+            <span class="h-zoom-chip">View photo 🔍</span>
+          </div>
+          <div class="h-body">
+            <span class="h-tel">గునుగు పువ్వు</span>
+            <h4>Gunugu Puvvu</h4>
+            <p>Iconic pink-tipped wildflowers blooming across green pastures, cherished in local traditions.</p>
+          </div>
+        </div>
+
+        <div class="h-card has-photo reveal-card" style="--gc:linear-gradient(135deg,#9a3412,#ea580c)" onclick="openPhotoModal('hl-lantana.jpg','Mountain Wildflowers','అడవి పూలు','Colorful native mountain blossoms lining forest trails and adding vibrant natural beauty all year round.')">
+          <div class="h-photo">
+            <img src="hl-lantana.jpg" alt="Colorful orange and pink wildflowers" loading="lazy" />
+            <span class="h-photo-badge">🌺</span>
+            <span class="h-zoom-chip">View photo 🔍</span>
+          </div>
+          <div class="h-body">
+            <span class="h-tel">అడవి పూలు</span>
+            <h4>Mountain Wildflowers</h4>
+            <p>Vibrant multi-colored wild blossoms bringing life to forest trails across Vanthalamamidi.</p>
+          </div>
+        </div>
+
+        <div class="h-card has-photo reveal-card" style="--gc:linear-gradient(135deg,#be185d,#ec4899)" onclick="openPhotoModal('hl-pinkflower.jpg','Delicate Forest Blossoms','అడవి పుష్పాలు','Tiny pastel-pink wildflowers blooming softly amidst lush green shrubs after the mountain rains.')">
+          <div class="h-photo">
+            <img src="hl-pinkflower.jpg" alt="Delicate pale pink wildflower in green foliage" loading="lazy" />
+            <span class="h-photo-badge">🌷</span>
+            <span class="h-zoom-chip">View photo 🔍</span>
+          </div>
+          <div class="h-body">
+            <span class="h-tel">అడవి పుష్పాలు</span>
+            <h4>Forest Pink Blossoms</h4>
+            <p>Delicate pastel mountain flowers blooming quietly among lush green shrubs.</p>
+          </div>
+        </div>
+
+        <div class="h-card has-photo reveal-card" style="--gc:linear-gradient(135deg,#0f766e,#14b8a6)" onclick="openPhotoModal('hl-puffflower.jpg','Meadow Puff Blooms','ప్రకృతి అందాలు','Fluffy wildflower seed puffs and sunlit greenery showcasing the untouched flora of the Eastern Ghats.')">
+          <div class="h-photo">
+            <img src="hl-puffflower.jpg" alt="White fluffy wildflower seed head" loading="lazy" />
+            <span class="h-photo-badge">🌼</span>
+            <span class="h-zoom-chip">View photo 🔍</span>
+          </div>
+          <div class="h-body">
+            <span class="h-tel">ప్రకృతి అందాలు</span>
+            <h4>Meadow Puff Blooms</h4>
+            <p>Soft wildflower seed heads and sunlit meadow plants across Vanthalamamidi’s hills.</p>
+          </div>
+        </div>
+
+        <div class="h-card has-photo reveal-card" style="--gc:linear-gradient(135deg,#92400e,#d97706)" onclick="openPhotoModal('villages-bg2.jpg','Weekly Santhe Market','వారపు సంత','Lively weekly tribal market where farmers gather to trade fresh custard apples, forest honey, turmeric, and handicrafts.')">
+          <div class="h-photo">
+            <img src="villages-bg2.jpg" alt="Weekly tribal market with custard apple baskets" loading="lazy" />
+            <span class="h-photo-badge">🛒</span>
+            <span class="h-zoom-chip">View photo 🔍</span>
+          </div>
+          <div class="h-body">
+            <span class="h-tel">వారపు సంత</span>
+            <h4>Weekly Santhe</h4>
+            <p>Famous local markets filled with custard apples, forest produce, spices &amp; tribal handicrafts.</p>
+          </div>
+        </div>
+
+        <!-- Featured Wide Aerial Drone Card -->
+        <div class="h-card has-photo featured-wide reveal-card" style="--gc:linear-gradient(135deg,#14532d,#065f46)" onclick="openPhotoModal('hl-aerial.jpg','Aerial Hill Orchards','కొండ తోటలు · విహంగ వీక్షణం','Bird’s-eye view of Vanthalamamidi’s red mountain soil dotted with custard apple orchards, turmeric plants, and natural boulders.')">
+          <div class="h-photo">
+            <img src="hl-aerial.jpg" alt="Aerial view of red hill soil and green orchard trees" loading="lazy" />
+            <span class="h-photo-badge">🛰️</span>
+            <span class="h-zoom-chip">View photo 🔍</span>
+          </div>
+          <div class="h-body">
+            <span class="h-tel">కొండ తోటలు · విహంగ వీక్షణం</span>
+            <h4>Aerial Hill Farms &amp; Orchards</h4>
+            <p>A bird’s-eye view of rich red mountain soil, rocky formations, custard apple trees &amp; green turmeric patches across the slopes.</p>
+          </div>
+        </div>
+
+        <!-- 3 Rich Heritage Cards -->
+        <div class="h-card reveal-card" style="--gc:linear-gradient(135deg,#4c1d95,#7c3aed)"><div class="h-emoji">🎭</div><h4>Tribal Culture</h4><p>Vibrant tribal festivals like Itukala Panduga, Chaitra Jatara &amp; traditional Dhimsa dance forms.</p></div>
+        <div class="h-card reveal-card" style="--gc:linear-gradient(135deg,#44260a,#8b6914)"><div class="h-emoji">☕</div><h4>Coffee Plantations</h4><p>Part of the famous Araku Valley coffee belt — high-quality Arabica coffee &amp; black pepper grown here.</p></div>
+        <div class="h-card reveal-card" style="--gc:linear-gradient(135deg,#0c4a6e,#0284c7)"><div class="h-emoji">🌊</div><h4>Waterfalls &amp; Streams</h4><p>Beautiful natural waterfalls and crystal-clear streams in surrounding hills — a hidden gem of AP.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section class="section contact-section" id="contact">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-chip">Contact</span>
+        <h2>సంప్రదించండి & <span class="highlight-word">ముఖ్యమైన లింకులు</span></h2>
+        <p>Useful contacts, emergency numbers & official portal links</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card glass-card reveal-card">
+          <div class="card-glow green"></div>
+          <h4>🏛️ Sachivalayam Details</h4>
+          <ul class="c-list">
+            <li><span>Secretariat Code</span><b>10390568</b></li>
+            <li><span>Secretariat</span><b>Vanthalamamidi</b></li>
+            <li><span>Covered Panchayats</span><b>Vanthalamamidi, Modapalle</b></li>
+            <li><span>Mandal</span><b>Paderu (Rural)</b></li>
+            <li><span>District</span><b>Alluri Sitharama Raju</b></li>
+            <li><span>PIN Code</span><b>531024 · AP</b></li>
+          </ul>
+          <div class="portal-links compact-top">
+            <a class="portal-btn" href="https://share.google/WNS9Hu0Hdyfz0zKgZ" target="_blank" rel="noopener noreferrer"><span>📋 Sachivalayam Directory (10390568)</span><small>Staff &amp; Clusters ↗</small></a>
+          </div>
+        </div>
+
+        <div class="contact-card glass-card reveal-card">
+          <div class="card-glow gold"></div>
+          <h4>👷 VB-G RAM G / MGNREGA (Vanthalamamidi)</h4>
+          <div class="portal-links">
+            <a class="portal-btn highlight-portal" href="https://vbgramg.dord.gov.in/VBGRAMG/home.aspx" target="_blank" rel="noopener noreferrer"><span>🏛️ VB-G RAM G Official Home Portal</span><small>vbgramg.dord.gov.in ↗</small></a>
+            <a class="portal-btn" href="https://vbgramgrep.dord.gov.in/VBGRAMG/writereaddata/state_out/jobcardreg_0203010010_eng.html" target="_blank" rel="noopener noreferrer"><span>📄 Vanthalamamidi Job Card Register</span><small>Code: 0203010010 ↗</small></a>
+            <a class="portal-btn" href="https://vbgramg.dord.gov.in/VBGRAMG/" target="_blank" rel="noopener noreferrer"><span>📊 State &amp; Panchayat Reports Menu</span><small>vbgramg.dord.gov.in/VBGRAMG ↗</small></a>
+          </div>
+          <p class="portal-note">ℹ️ Use the <b>Home Portal</b> above if a direct <code>vbgramgrep</code> report link expires (404) or restricts directory access (403): open Reports → select <b>Andhra Pradesh → ASR / Visakhapatnam → Paderu → Vanthalamamidi</b>.</p>
+        </div>
+
+        <div class="contact-card glass-card reveal-card">
+          <div class="card-glow purple"></div>
+          <h4>🔗 AP State Official Portals</h4>
+          <div class="portal-links">
+            <a class="portal-btn" href="https://sgsw.ap.gov.in/" target="_blank" rel="noopener noreferrer"><span>🌐 AP Grama Sachivalayam (SGSW)</span><small>sgsw.ap.gov.in ↗</small></a>
+            <a class="portal-btn" href="https://apseva.ap.gov.in" target="_blank" rel="noopener noreferrer"><span>📲 AP Seva Citizen Portal</span><small>apseva.ap.gov.in ↗</small></a>
+            <a class="portal-btn" href="https://meebhoomi.ap.gov.in" target="_blank" rel="noopener noreferrer"><span>🏠 Meebhoomi (Adangal &amp; 1-B)</span><small>meebhoomi.ap.gov.in ↗</small></a>
+            <a class="portal-btn" href="https://onlineap.meeseva.gov.in" target="_blank" rel="noopener noreferrer"><span>📋 AP MeeSeva Citizen Services</span><small>onlineap.meeseva.gov.in ↗</small></a>
+            <a class="portal-btn" href="https://allurisitharamaraju.ap.gov.in" target="_blank" rel="noopener noreferrer"><span>🏔️ Alluri Sitharama Raju District</span><small>allurisitharamaraju.ap.gov.in ↗</small></a>
+          </div>
+        </div>
+
+        <div class="contact-card glass-card reveal-card">
+          <div class="card-glow red"></div>
+          <h4>🚨 Emergency &amp; Helplines</h4>
+          <div class="emergency-grid" id="emergencyGrid">
+            <div class="em-btn" data-tel="100" role="button" tabindex="0" title="Tap to copy, double-tap to call 100"><span class="em-icon">🚔</span><span>Police</span><b>100</b></div>
+            <div class="em-btn" data-tel="101" role="button" tabindex="0" title="Tap to copy, double-tap to call 101"><span class="em-icon">🚒</span><span>Fire</span><b>101</b></div>
+            <div class="em-btn" data-tel="108" role="button" tabindex="0" title="Tap to copy, double-tap to call 108"><span class="em-icon">🚑</span><span>Ambulance</span><b>108</b></div>
+            <div class="em-btn" data-tel="181" role="button" tabindex="0" title="Tap to copy, double-tap to call 181"><span class="em-icon">👩</span><span>Women</span><b>181</b></div>
+            <div class="em-btn" data-tel="1098" role="button" tabindex="0" title="Tap to copy, double-tap to call 1098"><span class="em-icon">👶</span><span>Child</span><b>1098</b></div>
+            <div class="em-btn" data-tel="1070" role="button" tabindex="0" title="Tap to copy, double-tap to call 1070"><span class="em-icon">🌪️</span><span>Disaster</span><b>1070</b></div>
+            <div class="em-btn" data-tel="104" role="button" tabindex="0" title="Tap to copy, double-tap to call 104"><span class="em-icon">🏥</span><span>Health Advice</span><b>104</b></div>
+            <div class="em-btn" data-tel="1912" role="button" tabindex="0" title="Tap to copy, double-tap to call 1912"><span class="em-icon">⚡</span><span>Electricity</span><b>1912</b></div>
+          </div>
+          <p class="em-hint">Single tap to copy · Double-tap to call directly 📞</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="f-logo">🏘️</span>
+          <h3>మన వంట్లమమిడి</h3>
+          <p>Mana Vantlamamidi — Our Village, Our Pride</p>
+        </div>
+        <div class="footer-quote">
+          <p class="f-quote-tel">"మా ఊరు మా బంగారం"</p>
+          <p class="f-quote-en">"Our village is our gold"</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2024 Mana Vantlamamidi Village Directory · Paderu Mandal, Alluri Sitharama Raju District, Andhra Pradesh</p>
+        <p>Made with ❤️ for our village</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== Back to Top ===== -->
+  <button class="btt" id="btt" aria-label="Back to top">↑</button>
+
+  <!-- ===== MODALS ===== -->
+  <!-- Village Modal -->
+  <div class="modal-overlay" id="villageModal" onclick="closeModal('villageModal')">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal('villageModal')">✕</button>
+      <div class="modal-emoji" id="vm-emoji"></div>
+      <h3 class="modal-title" id="vm-title"></h3>
+      <span class="modal-badge" id="vm-badge"></span>
+      <p class="modal-info" id="vm-info"></p>
+    </div>
+  </div>
+
+  <!-- Officer Modal -->
+  <div class="modal-overlay" id="officerModal" onclick="closeModal('officerModal')">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal('officerModal')">✕</button>
+      <div class="modal-emoji" id="om-emoji"></div>
+      <h3 class="modal-title" id="om-title"></h3>
+      <p class="modal-tel" id="om-tel"></p>
+      <p class="modal-subtitle" id="om-subtitle"></p>
+      <ul class="modal-duties" id="om-duties"></ul>
+    </div>
+  </div>
+
+  <!-- Photo Lightbox Modal -->
+  <div class="modal-overlay" id="photoModal" onclick="closeModal('photoModal')">
+    <div class="modal-box photo-modal-box" onclick="event.stopPropagation()">
+      <button class="modal-close photo-close" onclick="closeModal('photoModal')">✕</button>
+      <img class="photo-modal-img" id="pm-img" src="" alt="" />
+      <div class="photo-modal-body">
+        <p class="modal-tel" id="pm-tel"></p>
+        <h3 class="modal-title" id="pm-title"></h3>
+        <p class="photo-modal-desc" id="pm-desc"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
